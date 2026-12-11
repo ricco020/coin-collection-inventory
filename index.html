@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coin collection inventory for insurance: free printable list</title>
+<meta name="description" content="Free coin collection inventory you can print or save as PDF for an insurer, an estate or your records. Year, denomination, country, mint mark, grade (P to PR), price paid and your value, with a dated total.">
+<link rel="canonical" href="https://ricco020.github.io/coin-collection-inventory/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#3A2A1E;--bordeaux:#6B1F2A;--or:#B08A3E;--pale:#7A6650;--trait:#D8C7A0;--papier:#F7F1E3}
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 "EB Garamond",Georgia,serif;color:var(--encre);background:var(--papier) radial-gradient(circle at 20% 0,#fffaf0 0,transparent 60%)}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:Cinzel,serif;color:var(--bordeaux);font-size:clamp(26px,4vw,40px);margin:0 0 6px}
+h2{font-family:Cinzel,serif;color:var(--bordeaux);font-size:22px;margin:34px 0 8px}
+.rule{height:2px;background:var(--or);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th{background:var(--bordeaux);color:#fff;text-align:left;padding:6px;font-weight:600}
+td{border:1px solid var(--trait);padding:3px}td input,td select{width:100%;border:0;background:transparent;font:inherit;color:inherit;padding:4px}
+td.n input{text-align:right}.sum{display:flex;justify-content:space-between;font-weight:600;font-size:20px;margin:14px 0}.sum b{color:var(--bordeaux)}
+button{font:600 16px "EB Garamond",serif;background:var(--bordeaux);color:#fff;border:0;padding:9px 16px;margin:6px 6px 0 0;cursor:pointer;border-radius:3px}button.alt{background:transparent;color:var(--bordeaux);border:1px solid var(--bordeaux)}
+.note{border:1px solid var(--trait);padding:10px;color:var(--pale);font-size:15px;margin-top:16px}
+.app{border-left:4px solid var(--or);background:#fffaf0;padding:12px 16px;margin-top:28px}
+.scroll{overflow-x:auto}.del{color:var(--pale);background:none;padding:0 6px;margin:0}
+#date{color:var(--pale)}
+@media print{.noprint,button{display:none!important}body{background:#fff}main{padding:0}td input,td select{appearance:none}}
+</style></head><body><main>
+<h1>Coin collection inventory</h1>
+<p>Prepared for insurance, estate or personal records. <span id="date"></span></p>
+<div class="rule"></div>
+<p class="noprint">List each coin you own, then print it or save it as PDF from the print dialog. The list is sorted by your value, highest first, and the declared total and the date are printed with it: an inventory without a date is of little use to an insurer. Everything stays in this browser (local storage), nothing is sent anywhere.</p>
+<div class="sum"><span>Coins <b id="cnt">0</b></span><span>Declared total <b id="tot">0.00</b></span></div>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Denomination</th><th>Country</th><th>Mint mark</th><th>Grade</th><th>Paid</th><th>Value</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="noprint">
+<label>Currency symbol <input id="cur" value="$" size="3" style="font:inherit;width:4em"></label><br>
+<button id="add">Add a coin</button><button id="sort" class="alt">Sort by value</button><button id="print">Print or save as PDF</button><button id="csv" class="alt">Download CSV</button><button id="clear" class="alt">Clear list</button>
+</div>
+<p class="sum" style="font-size:17px"><span>Paid in total <b id="paid">0.00</b></span><span>Value minus price paid <b id="gain">0.00</b></span></p>
+<div class="note">The values in this document were entered by the collector. This app does not estimate market value and does not consult any price guide. Figures are personal estimates, purchase prices or insurance notes, not an appraisal.</div>
+<h2 class="noprint">Grade codes used</h2>
+<p class="noprint">P = Poor, G = Good, F = Fine, VF = Very Fine, EF = Extremely Fine, AU = About Uncirculated, UNC = Uncirculated, PR = Proof. The scale runs from lowest to highest condition. Leave the grade empty when a coin has not been graded.</p>
+<h2 class="noprint">What to give your insurer</h2>
+<p class="noprint">Most home policies cap collectibles unless they are listed. A dated list with each coin and the value you declare is the usual starting point for that conversation. The figures here are yours, not an appraisal: for valuable pieces, ask a professional appraiser and keep the appraisal next to this list.</p>
+<div class="app noprint"><b>Coin Collection Catalog for Android</b><br>The same register on your phone, with a photo for each coin, sets and a wishlist. The app is free with ads. The optional Pro purchase removes the ads and adds the insurance dossier as a PDF built on the phone, with the same columns as this page plus the set of each coin, the declared total and the date. <a href="https://play.google.com/store/apps/details?id=com.play3rs.coincollection&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcoin-inventory">Get it on Google Play</a></div>
+</main>
+<script>
+const G=[["P", "Poor"], ["G", "Good"], ["F", "Fine"], ["VF", "Very Fine"], ["EF", "Extremely Fine"], ["AU", "About Uncirculated"], ["UNC", "Uncirculated"], ["PR", "Proof"]];const K="coininv1";
+let rows=JSON.parse(localStorage.getItem(K)||"[]");if(!rows.length)rows=[{y:"",d:"",c:"",m:"",g:-1,p:"",v:""}];
+const $=id=>document.getElementById(id);
+function num(x){const n=parseFloat(String(x).replace(",","."));return isFinite(n)?n:0}
+function money(v){return $("cur").value+v.toFixed(2)}
+function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(K+"c",$("cur").value)}
+function totals(){let t=0,p=0,pv=0;rows.forEach(r=>{t+=num(r.v);if(num(r.p)>0){p+=num(r.p);pv+=num(r.v)}});
+$("cnt").textContent=rows.filter(r=>r.d||r.c||r.y||num(r.v)).length;$("tot").textContent=money(t);$("paid").textContent=money(p);const g=pv-p;$("gain").textContent=(g<0?"-":"+")+money(Math.abs(g));save()}
+function render(){const tb=$("rows");tb.innerHTML="";rows.forEach((r,i)=>{const tr=document.createElement("tr");
+const f=(k,cls)=>{const td=document.createElement("td");if(cls)td.className=cls;const inp=document.createElement("input");inp.value=r[k];if(cls)inp.inputMode="decimal";inp.oninput=()=>{r[k]=inp.value;totals()};td.appendChild(inp);return td};
+tr.appendChild(f("y"));tr.appendChild(f("d"));tr.appendChild(f("c"));tr.appendChild(f("m"));
+const td=document.createElement("td");const s=document.createElement("select");s.innerHTML='<option value="-1"></option>'+G.map((g,j)=>`<option value="${j}">${g[0]} ${g[1]}</option>`).join("");s.value=r.g;s.onchange=()=>{r.g=+s.value;totals()};td.appendChild(s);tr.appendChild(td);
+tr.appendChild(f("p","n"));tr.appendChild(f("v","n"));
+const x=document.createElement("td");x.className="noprint";const b=document.createElement("button");b.className="del";b.textContent="x";b.title="Remove";b.onclick=()=>{rows.splice(i,1);if(!rows.length)rows.push({y:"",d:"",c:"",m:"",g:-1,p:"",v:""});render()};x.appendChild(b);tr.appendChild(x);tb.appendChild(tr)});totals()}
+function sortRows(){rows.sort((a,b)=>num(b.v)-num(a.v))}
+$("cur").value=localStorage.getItem(K+"c")||"$";$("cur").oninput=totals;
+$("add").onclick=()=>{rows.push({y:"",d:"",c:"",m:"",g:-1,p:"",v:""});render()};
+$("sort").onclick=()=>{sortRows();render()};
+$("print").onclick=()=>{sortRows();render();window.print()};
+$("clear").onclick=()=>{if(confirm("Clear the whole list?")){rows=[{y:"",d:"",c:"",m:"",g:-1,p:"",v:""}];render()}};
+$("csv").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const h=["Year", "Denomination", "Country", "Mint mark", "Grade", "Paid", "Value"];
+const lines=[h.map(q).join(",")].concat(rows.map(r=>[r.y,r.d,r.c,r.m,r.g>=0?G[r.g][1]:"",r.p,r.v].map(q).join(",")));
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="coin-collection-inventory.csv";a.click()};
+$("date").textContent="Prepared on "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+".";
+render();
+</script></body></html>
